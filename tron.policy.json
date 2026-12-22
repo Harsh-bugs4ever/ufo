@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "match": {
+        "rulePrefix": "docker:"
+      },
+      "action": "RAISE_ISSUE"
+    },
+    {
+      "match": {
+        "rulePrefix": "terraform:"
+      },
+      "action": "RAISE_ISSUE"
+    },
+    {
+      "match": {
+        "rulePrefix": "githubactions:"
+      },
+      "action": "RAISE_ISSUE"
+    },
+    {
+      "match": {
+        "rulePrefix": "kubernetes:"
+      },
+      "action": "RAISE_ISSUE"
+    },
+    {
+      "match": {
+        "severity": [
+          "BLOCKER",
+          "HIGH"
+        ]
+      },
+      "action": "RAISE_ISSUE"
+    },
+    {
+      "match": {
+        "severity": [
+          "MEDIUM",
+          "LOW"
+        ]
+      },
+      "action": "AUTO_FIX"
+    }
+  ],
+  "defaultAction": "RAISE_ISSUE",
+  "maxFilesPerFix": 3,
+  "maxLinesPerFix": 60,
+  "noGoPaths": [
+    "**/auth/**",
+    "**/*crypto*",
+    "**/payment*/**",
+    "**/migrations/**",
+    ".github/**",
+    "**/*.lock",
+    "pnpm-lock.yaml",
+    "package-lock.json",
+    ".env*",
+    "**/secrets/**",
+    "package.json",
+    "CHANGELOG.md",
+    "LICENSE",
+    "SECURITY.md",
+    "renovate.json",
+    ".editorconfig",
+    "eslint.config.mjs",
+    "tsconfig.json",
+    "README.md",
+    "pnpm run build"
+  ],
+  "autoFixPerCycle": 3,
+  "raiseIssuePerCycle": 10,
+  "testTimeoutMs": 900000
+}
