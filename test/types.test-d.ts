@@ -8,7 +8,7 @@ describe("query", () => {
   });
 
   test("parseQuery generic type support", () => {
-    const result = parseQuery<{ foo: string }>("http://foo.com/?foo=bar");
+    const result = parseQuery<{ foo: string }>("https://foo.com/?foo=bar");
     expectTypeOf(result).toEqualTypeOf<{ foo: string }>();
   });
 });
