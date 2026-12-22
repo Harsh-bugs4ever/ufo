@@ -3,7 +3,7 @@ import { getQuery, parseQuery } from "../src";
 
 describe("query", () => {
   test("getQuery generic type support", () => {
-    const result = getQuery<{ foo: string }>("http://foo.com/?foo=bar");
+    const result = getQuery<{ foo: string }>("https://foo.com/?foo=bar");
     expectTypeOf(result).toEqualTypeOf<{ foo: string }>();
   });
 
